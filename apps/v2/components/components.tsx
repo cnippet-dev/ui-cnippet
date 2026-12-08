@@ -8,6 +8,7 @@ import {
   FrameTitle,
 } from "@/components/signal/frame";
 import { SignalSection } from "@/components/signal/section";
+import { COUNTS } from "@/lib/registry-counts";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
 import { AccordionPreview } from "./preview/accordion";
@@ -138,14 +139,14 @@ export default function Components() {
           render={<PrefetchLink href="/explore" />}
           variant="outline"
         >
-          View all 97
+          View all {COUNTS.total}
           <ArrowRight className="transition-transform duration-250 ease-out-expo group-hover/all:translate-x-0.5" />
         </Button>
       }
       id="components"
       index="03"
       kicker="components"
-      lead="Buttons, dialogs, tables, forms and more — accessible, themeable, and live below. Sixteen of ninety-seven."
+      lead={`Buttons, dialogs, tables, forms and more — accessible, themeable, and live below. Sixteen of ${COUNTS.core} core components.`}
       title={
         <>
           <span className="whitespace-nowrap">Production-ready,</span>{" "}

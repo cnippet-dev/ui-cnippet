@@ -12,6 +12,7 @@ import TextRotateHero from "@/registry/default/motion-variants/m-text-rotate-1";
 import TextShimmerHero from "@/registry/default/motion-variants/m-text-shimmer-1";
 import TypewriterHero from "@/registry/default/motion-variants/m-typewriter-1";
 import VerticalCutRevealHero from "@/registry/default/motion-variants/m-vertical-cut-reveal-1";
+import { COUNTS } from "@/lib/registry-counts";
 
 type MotionItem = {
   preview: React.ReactNode;
@@ -95,7 +96,7 @@ export default function MotionComponents() {
     <Section id="motion">
       <SectionHeader
         index="04"
-        meta="[40+ animations]"
+        meta={`[${COUNTS.motion} animations]`}
         title="Interfaces in motion"
       />
 
@@ -103,7 +104,7 @@ export default function MotionComponents() {
         <div className="border-b border-dashed px-5 py-6 sm:px-8">
           <p className="max-w-md text-[14px] text-muted-foreground leading-relaxed">
             Text and scroll animations for headlines, badges, and status — drop
-            in and go. Ten of forty-plus, live below.
+            in and go. Ten of {COUNTS.motion}, live below.
           </p>
         </div>
 

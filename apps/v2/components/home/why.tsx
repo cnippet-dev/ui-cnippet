@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { Frame, FramePanel } from "@/components/signal/frame";
 import { SignalSection } from "@/components/signal/section";
 import { CodeAnalyseIcon, CommandIcon, PrototypeIcon } from "../icons";
+import { COUNTS_LINE } from "@/lib/registry-counts";
 
 const ARGUMENTS = [
   {
@@ -26,7 +27,7 @@ const ARGUMENTS = [
   },
   {
     bullets: [
-      "97 components, 40+ motion variants",
+      COUNTS_LINE,
       "A growing library of copy-paste blocks",
       "MIT licensed, free forever",
     ],

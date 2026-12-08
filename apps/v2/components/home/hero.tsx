@@ -7,14 +7,15 @@ import { Nodes } from "@/components/signal/rule";
 import { CONTAINER } from "@/components/signal/section";
 import { SignalDot } from "@/components/signal/signal-dot";
 import { highlightCode } from "@/lib/highlight-code";
+import { COUNTS } from "@/lib/registry-counts";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
 
 const STATS = [
-  { label: "components", value: "97" },
-  { label: "motion variants", value: "40+" },
+  { label: "components", value: String(COUNTS.total) },
+  { label: "motion", value: String(COUNTS.motion) },
+  { label: "charts", value: String(COUNTS.charts) },
   { label: "license", value: "MIT" },
-  { label: "forever", value: "$0" },
 ];
 
 /** Staggered entry — each child rises 60ms after the previous one. */
@@ -87,7 +88,7 @@ export function Hero() {
               rise(2),
             )}
           >
-            97 production-ready components you copy, paste and own. Built on
+            {COUNTS.total} production-ready components you copy, paste and own. Built on
             Base UI primitives, styled with Tailwind CSS — accessible by
             default, yours to bend.
           </p>

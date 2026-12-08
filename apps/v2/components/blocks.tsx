@@ -46,7 +46,7 @@ export default function Blocks() {
         </Button>
       }
       id="blocks"
-      index="05"
+      index="06"
       kicker="blocks"
       lead="Hero, pricing, blog, contact — entire sections assembled from the same primitives. Copy one in and start editing."
       title={

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { PromptToneGraphic } from "./prompt-tone";
 import { SelfLearningGraphic } from "./self-learning";
 import { CustomToolsGraphic } from "./tools";
+import { COUNTS } from "@/lib/registry-counts";
 
 export const HEADLINE = (
   <>
@@ -17,7 +18,7 @@ const benefits = [
     children: SelfLearningGraphic,
     className: "lg:col-span-2",
     description:
-      "Browse 57 core components and 40 motion animations — copy the code, drop it straight into your project. No extra dependencies, no package to fight, just clean accessible code you own.",
+      `Browse ${COUNTS.core} core components, ${COUNTS.motion} motion animations and ${COUNTS.charts} charts — copy the code, drop it straight into your project. No extra dependencies, no package to fight, just clean accessible code you own.`,
     title: <>Copy-paste components</>,
   },
   {

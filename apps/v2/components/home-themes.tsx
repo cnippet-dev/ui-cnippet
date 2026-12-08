@@ -191,7 +191,7 @@ export function HomeThemes() {
   return (
     <SignalSection
       id="themes"
-      index="04"
+      index="05"
       kicker="theming"
       lead="Every component reads the same handful of CSS variables. Change the colour and radius here — the whole page follows, live."
       title={

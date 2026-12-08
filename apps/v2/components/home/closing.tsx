@@ -6,6 +6,7 @@ import { Rule } from "@/components/signal/rule";
 import { CONTAINER, SectionTitle } from "@/components/signal/section";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
+import { COUNTS_LINE } from "@/lib/registry-counts";
 
 const PATHS = [
   {
@@ -46,12 +47,12 @@ export function Closing() {
           />
 
           <div className="relative z-2 mx-auto flex max-w-2xl flex-col items-center">
-            <Kicker index="06">get started</Kicker>
+            <Kicker index="07">get started</Kicker>
             <SectionTitle className="mt-5 text-[40px] md:text-[60px]">
               Ready to <em>stop rebuilding?</em>
             </SectionTitle>
             <p className="mt-5 max-w-md text-balance text-[16px] text-muted-foreground leading-relaxed md:text-[17px]">
-              97 components, 40+ motion variants — MIT licensed, $0 forever.
+              {COUNTS_LINE} — MIT licensed, $0 forever.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-2.5">
               <Button

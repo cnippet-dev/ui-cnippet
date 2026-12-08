@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Blocks from "@/components/blocks";
 import Components from "@/components/components";
+import { Charts } from "@/components/home/charts";
 import { Closing } from "@/components/home/closing";
 import { Hero } from "@/components/home/hero";
 import { Install } from "@/components/home/install";
@@ -63,6 +64,7 @@ export default function HomePage() {
       <Why />
       <Install />
       <Components />
+      <Charts />
       <HomeThemes />
       <Blocks />
       <Closing />
