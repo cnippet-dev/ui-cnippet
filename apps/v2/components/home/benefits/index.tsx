@@ -1,9 +1,9 @@
 import { FullWidthBorder } from "@/components/layout/full-width-border";
+import { COUNTS } from "@/lib/registry-counts";
 import { cn } from "@/lib/utils";
 import { PromptToneGraphic } from "./prompt-tone";
 import { SelfLearningGraphic } from "./self-learning";
 import { CustomToolsGraphic } from "./tools";
-import { COUNTS } from "@/lib/registry-counts";
 
 export const HEADLINE = (
   <>
@@ -17,8 +17,7 @@ const benefits = [
   {
     children: SelfLearningGraphic,
     className: "lg:col-span-2",
-    description:
-      `Browse ${COUNTS.core} core components, ${COUNTS.motion} motion animations and ${COUNTS.charts} charts — copy the code, drop it straight into your project. No extra dependencies, no package to fight, just clean accessible code you own.`,
+    description: `Browse ${COUNTS.core} core components, ${COUNTS.motion} motion animations and ${COUNTS.charts} charts — copy the code, drop it straight into your project. No extra dependencies, no package to fight, just clean accessible code you own.`,
     title: <>Copy-paste components</>,
   },
   {

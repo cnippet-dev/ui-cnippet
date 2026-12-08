@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Section, SectionBody, SectionHeader } from "@/components/home/section";
 import { PrefetchLink } from "@/components/prefetch-link";
+import { COUNTS } from "@/lib/registry-counts";
 import { cn } from "@/lib/utils";
 import FlipWordsHero from "@/registry/default/motion-variants/m-flip-words-1";
 import MorphingTextHero from "@/registry/default/motion-variants/m-morphing-text-1";
@@ -12,7 +13,6 @@ import TextRotateHero from "@/registry/default/motion-variants/m-text-rotate-1";
 import TextShimmerHero from "@/registry/default/motion-variants/m-text-shimmer-1";
 import TypewriterHero from "@/registry/default/motion-variants/m-typewriter-1";
 import VerticalCutRevealHero from "@/registry/default/motion-variants/m-vertical-cut-reveal-1";
-import { COUNTS } from "@/lib/registry-counts";
 
 type MotionItem = {
   preview: React.ReactNode;
