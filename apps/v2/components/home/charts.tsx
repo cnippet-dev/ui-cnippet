@@ -76,14 +76,10 @@ export function Charts() {
         </Button>
       }
       id="charts"
-      index="04"
+      index="03"
       kicker="charts"
       lead={`Time series, gauges, heatmaps, sparklines and more — built on Recharts, themed with your tokens. Six of ${COUNTS.charts}, live below: hover them.`}
-      title={
-        <>
-          Dashboards, <em>already charted.</em>
-        </>
-      }
+      title="Dashboards, already charted."
     >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {items.map((item) => (

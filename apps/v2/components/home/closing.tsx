@@ -2,11 +2,10 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CopyCommand } from "@/components/home/copy-command";
 import { PrefetchLink } from "@/components/prefetch-link";
 import { Kicker } from "@/components/signal/kicker";
-import { Rule } from "@/components/signal/rule";
 import { CONTAINER, SectionTitle } from "@/components/signal/section";
+import { COUNTS_LINE } from "@/lib/registry-counts";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
-import { COUNTS_LINE } from "@/lib/registry-counts";
 
 const PATHS = [
   {
@@ -30,7 +29,6 @@ const PATHS = [
 export function Closing() {
   return (
     <section id="start">
-      <Rule />
       <div className={cn(CONTAINER, "py-16 md:py-24")}>
         <div
           className="relative isolate overflow-hidden rounded-3xl border bg-frame px-6 py-16 text-center md:px-12 md:py-24"
@@ -47,7 +45,7 @@ export function Closing() {
           />
 
           <div className="relative z-2 mx-auto flex max-w-2xl flex-col items-center">
-            <Kicker index="07">get started</Kicker>
+            <Kicker index="05">get started</Kicker>
             <SectionTitle className="mt-5 text-[40px] md:text-[60px]">
               Ready to <em>stop rebuilding?</em>
             </SectionTitle>

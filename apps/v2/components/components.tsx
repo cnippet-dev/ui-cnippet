@@ -1,4 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
+import Blocks from "@/components/blocks";
 import { PrefetchLink } from "@/components/prefetch-link";
 import {
   Frame,
@@ -9,124 +11,141 @@ import {
 } from "@/components/signal/frame";
 import { SignalSection } from "@/components/signal/section";
 import { COUNTS } from "@/lib/registry-counts";
-import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
+import { Badge } from "@/registry/default/ui/badge";
 import { Button } from "@/registry/default/ui/button";
-import { AccordionPreview } from "./preview/accordion";
-import AlertPreview from "./preview/alert";
-import AvatarPreview from "./preview/avatar";
-import BadgePreview from "./preview/badge";
-import BreadcrumbPreview from "./preview/breadcrumb";
-import ButtonPreview from "./preview/button";
-import CheckboxPreview from "./preview/checkbox";
-import DialogPreview from "./preview/dialog";
-import InputPreview from "./preview/input";
-import ProgressPreview from "./preview/progress";
-import RadioGroupPreview from "./preview/radio-group";
-import SelectPreview from "./preview/select";
-import SliderPreview from "./preview/slider";
-import SwitchPreview from "./preview/switch";
-import TabsPreview from "./preview/tabs";
-import ToggleGroupPreview from "./preview/toggle-group";
+import { Field, FieldLabel } from "@/registry/default/ui/field";
+import { Input } from "@/registry/default/ui/input";
+import { Label } from "@/registry/default/ui/label";
+import {
+  Select,
+  SelectItem,
+  SelectPopup,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/default/ui/select";
+import { Slider, SliderValue } from "@/registry/default/ui/slider";
+import { Switch } from "@/registry/default/ui/switch";
+import { Tabs, TabsList, TabsTab } from "@/registry/default/ui/tabs";
 
-// Ordered for visual rhythm — the most recognizable, high-signal components
-// lead; supporting ones follow. `number` is the variant count in
+const PLANS = [
+  { label: "Pro plan", value: "pro" },
+  { label: "Team plan", value: "team" },
+];
+
+// Eight of the most recognizable components, drawn with the real registry
+// source — the same files the CLI copies. `number` is the variant count in
 // registry/default/variants.
-const items = [
+const items: {
+  number: string;
+  preview: ReactNode;
+  title: string;
+  url: string;
+}[] = [
   {
     number: "30",
-    preview: <ButtonPreview />,
+    preview: (
+      <div className="flex items-center gap-2">
+        <Button>Deploy</Button>
+        <Button variant="outline">Preview</Button>
+      </div>
+    ),
     title: "Button",
     url: "/ui/actions/button",
   },
   {
-    number: "17",
-    preview: <BadgePreview />,
-    title: "Badge",
-    url: "/ui/feedback/badge",
-  },
-  {
-    number: "21",
-    preview: <AvatarPreview />,
-    title: "Avatar",
-    url: "/ui/media/avatar",
-  },
-  {
-    number: "15",
-    preview: <DialogPreview />,
-    title: "Dialog",
-    url: "/ui/overlays/dialog",
-  },
-  {
     number: "25",
-    preview: <InputPreview />,
+    preview: (
+      <Field className="w-full max-w-56">
+        <FieldLabel>Email</FieldLabel>
+        <Input placeholder="name@example.com" type="email" />
+      </Field>
+    ),
     title: "Input",
     url: "/ui/forms/input",
   },
   {
     number: "15",
-    preview: <SelectPreview />,
+    preview: (
+      <Select defaultValue="pro" items={PLANS}>
+        <SelectTrigger className="w-44">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectPopup>
+          {PLANS.map((plan) => (
+            <SelectItem key={plan.value} value={plan.value}>
+              {plan.label}
+            </SelectItem>
+          ))}
+        </SelectPopup>
+      </Select>
+    ),
     title: "Select",
     url: "/ui/pickers/select",
   },
   {
     number: "17",
-    preview: <TabsPreview />,
+    preview: (
+      <Tabs defaultValue="account">
+        <TabsList>
+          <TabsTab value="account">Account</TabsTab>
+          <TabsTab value="billing">Billing</TabsTab>
+          <TabsTab value="team">Team</TabsTab>
+        </TabsList>
+      </Tabs>
+    ),
     title: "Tabs",
     url: "/ui/navigation/tabs",
   },
   {
     number: "15",
-    preview: <SwitchPreview />,
+    preview: (
+      <Label>
+        <Switch defaultChecked />
+        Marketing emails
+      </Label>
+    ),
     title: "Switch",
     url: "/ui/actions/switch",
   },
   {
     number: "15",
-    preview: <AccordionPreview />,
-    title: "Accordion",
-    url: "/ui/data/accordion",
-  },
-  {
-    number: "15",
-    preview: <AlertPreview />,
-    title: "Alert",
-    url: "/ui/feedback/alert",
-  },
-  {
-    number: "15",
-    preview: <SliderPreview />,
+    preview: (
+      <Slider className="w-full max-w-56" defaultValue={64}>
+        <div className="mb-2 flex items-center justify-between gap-1">
+          <span className="font-medium text-sm">Volume</span>
+          <SliderValue />
+        </div>
+      </Slider>
+    ),
     title: "Slider",
     url: "/ui/forms/slider",
   },
   {
-    number: "15",
-    preview: <ProgressPreview />,
-    title: "Progress",
-    url: "/ui/feedback/progress",
+    number: "17",
+    preview: (
+      <div className="flex items-center gap-2">
+        <Badge>New</Badge>
+        <Badge variant="secondary">Beta</Badge>
+        <Badge variant="outline">v2</Badge>
+      </div>
+    ),
+    title: "Badge",
+    url: "/ui/feedback/badge",
   },
   {
-    number: "15",
-    preview: <BreadcrumbPreview />,
-    title: "Breadcrumb",
-    url: "/ui/navigation/breadcrumb",
-  },
-  {
-    number: "15",
-    preview: <CheckboxPreview />,
-    title: "Checkbox",
-    url: "/ui/forms/checkbox",
-  },
-  {
-    number: "15",
-    preview: <RadioGroupPreview />,
-    title: "Radio Group",
-    url: "/ui/forms/radio-group",
-  },
-  {
-    number: "15",
-    preview: <ToggleGroupPreview />,
-    title: "Toggle Group",
-    url: "/ui/actions/toggle-group",
+    number: "21",
+    preview: (
+      <div className="flex -space-x-2">
+        {["AJ", "SC", "MR"].map((initials) => (
+          <Avatar className="ring-2 ring-card" key={initials}>
+            <AvatarFallback>{initials}</AvatarFallback>
+          </Avatar>
+        ))}
+      </div>
+    ),
+    title: "Avatar",
+    url: "/ui/media/avatar",
   },
 ];
 
@@ -144,25 +163,15 @@ export default function Components() {
         </Button>
       }
       id="components"
-      index="03"
+      index="02"
       kicker="components"
-      lead={`Buttons, dialogs, tables, forms and more — accessible, themeable, and live below. Sixteen of ${COUNTS.core} core components.`}
-      title={
-        <>
-          <span className="whitespace-nowrap">Production-ready,</span>{" "}
-          <em>out of the box.</em>
-        </>
-      }
+      lead={`Buttons, dialogs, tables, forms and more — accessible and themeable. Eight of ${COUNTS.core} core components, drawn live below.`}
+      title="Production-ready, out of the box."
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((item, i) => (
+        {items.map((item) => (
           <Frame
-            className={cn(
-              "group transition-transform duration-250 ease-out-expo hover:-translate-y-px",
-              // One column on phones: keep the first eight so the section
-              // doesn't turn into a 4,000px scroll.
-              i >= 8 && "max-sm:hidden",
-            )}
+            className="group transition-transform duration-250 ease-out-expo hover:-translate-y-px"
             key={item.title}
             spotlight
           >
@@ -180,14 +189,19 @@ export default function Components() {
                 <ArrowUpRight className="size-3 opacity-0 transition-all duration-250 ease-out-expo group-hover:opacity-100" />
               </FrameMeta>
             </FrameHeader>
-            <FramePanel className="pointer-events-none flex h-40 flex-none items-center justify-center overflow-hidden bg-dots p-4 sm:h-52 sm:p-6">
-              <div className="transition-transform duration-500 ease-out-expo group-hover:scale-[1.04]">
-                {item.preview}
-              </div>
+            {/* The card is one link to the docs page, so the demo inside is
+                inert: shown, but out of the tab order and the a11y tree. */}
+            <FramePanel
+              className="flex h-40 flex-none items-center justify-center overflow-hidden bg-dots p-4 sm:h-52 sm:p-6"
+              inert
+            >
+              {item.preview}
             </FramePanel>
           </Frame>
         ))}
       </div>
+
+      <Blocks />
     </SignalSection>
   );
 }

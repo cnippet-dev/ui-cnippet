@@ -42,15 +42,22 @@ const COLUMNS = [
  */
 export function SiteFooter({
   className,
+  flat = false,
   ruled = false,
 }: {
   className?: string;
+  /** No top border and no divider above the copyright row. */
+  flat?: boolean;
   /** Draw nodes where the top border crosses the canvas edge lines. */
   ruled?: boolean;
 }) {
   return (
     <footer
-      className={cn("relative mt-auto border-t md:rounded-b-canvas", className)}
+      className={cn(
+        "relative mt-auto md:rounded-b-canvas",
+        !flat && "border-t",
+        className,
+      )}
     >
       {ruled ? <Nodes /> : null}
       <div className="mx-auto grid max-w-(--container) gap-12 px-4 pt-14 pb-10 sm:px-6 lg:grid-cols-[1.4fr_repeat(3,1fr)] lg:px-8">
@@ -96,7 +103,12 @@ export function SiteFooter({
         ))}
       </div>
 
-      <div className="mx-auto flex max-w-(--container) flex-wrap items-center gap-x-6 gap-y-2 border-t px-4 py-4 sm:px-6 lg:px-8">
+      <div
+        className={cn(
+          "mx-auto flex max-w-(--container) flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4 sm:px-6 lg:px-8",
+          !flat && "border-t",
+        )}
+      >
         <p className="font-mono text-[11px] text-faint">
           © {new Date().getFullYear()} cnippet — MIT licensed
         </p>

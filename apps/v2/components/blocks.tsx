@@ -1,20 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Frame,
-  FrameHeader,
-  FrameMeta,
-  FramePanel,
-  FrameTitle,
-} from "@/components/signal/frame";
-import { SignalSection } from "@/components/signal/section";
+import { FrameMeta } from "@/components/signal/frame";
 import { blockCounts } from "@/lib/blocks-registry";
 import { Button } from "@/registry/default/ui/button";
 
 const BLOCKS_URL = "https://blocks.cnippet.dev/?ref=ui.cnippet.dev";
 
-// Mirrors the section list on blocks.cnippet.dev — each title has a matching
+// Four of the sections on blocks.cnippet.dev — each title has a matching
 // preview image on Cloudinary. `number` is only the fallback count, used when
 // the Blocks registry cannot be reached at build time.
 const blocks = [
@@ -22,18 +15,25 @@ const blocks = [
   { number: 6, title: "feature" },
   { number: 4, title: "pricing" },
   { number: 4, title: "testimonial" },
-  { number: 6, title: "blog" },
-  { label: "FAQ", number: 4, title: "faq" },
-  { number: 2, title: "contact" },
-  { number: 7, title: "footer" },
 ];
 
+/** The Blocks teaser, shown as the second half of the components section. */
 export default async function Blocks() {
   const counts = await blockCounts();
   return (
-    <SignalSection
-      actions={
+    <div className="mt-16 scroll-mt-(--header-height) md:mt-24" id="blocks">
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-xl">
+          <h3 className="font-display font-semibold text-[24px] tracking-[-0.035em] md:text-[28px]">
+            From components to complete pages.
+          </h3>
+          <p className="mt-3 text-[16px] text-muted-foreground leading-relaxed">
+            Hero, pricing, blog, contact — entire sections assembled from the
+            same primitives. Copy one in and start editing.
+          </p>
+        </div>
         <Button
+          className="shrink-0"
           render={
             <Link
               aria-label="Explore blocks"
@@ -47,38 +47,18 @@ export default async function Blocks() {
           Explore blocks
           <ArrowUpRight />
         </Button>
-      }
-      id="blocks"
-      index="06"
-      kicker="blocks"
-      lead="Hero, pricing, blog, contact — entire sections assembled from the same primitives. Copy one in and start editing."
-      title={
-        <>
-          From components to <em>complete pages.</em>
-        </>
-      }
-    >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      </div>
+
+      <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
         {blocks.map((item) => (
-          <Frame
-            className="group transition-transform duration-250 ease-out-expo hover:-translate-y-px"
+          <a
+            className="group rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            href={`https://blocks.cnippet.dev/sections/${item.title}`}
             key={item.title}
-            spotlight
+            rel="noopener"
+            target="_blank"
           >
-            <FrameHeader>
-              <FrameTitle className="capitalize">
-                <a
-                  className="outline-none before:absolute before:inset-0 before:z-10 before:rounded-2xl focus-visible:before:ring-2 focus-visible:before:ring-ring"
-                  href={`https://blocks.cnippet.dev/sections/${item.title}`}
-                  rel="noopener"
-                  target="_blank"
-                >
-                  {item.label ?? item.title}
-                </a>
-              </FrameTitle>
-              <FrameMeta>{counts[item.title] ?? item.number} blocks</FrameMeta>
-            </FrameHeader>
-            <FramePanel>
+            <div className="overflow-hidden rounded-xl border">
               <Image
                 alt={`${item.title} block preview`}
                 className="aspect-video w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
@@ -87,13 +67,16 @@ export default async function Blocks() {
                 src={`https://res.cloudinary.com/dcxm3ccir/image/upload/v1770126024/${item.title}.png`}
                 width={1920}
               />
-              <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex size-7 translate-y-1 items-center justify-center rounded-lg bg-background/90 opacity-0 shadow-xs backdrop-blur transition-all duration-250 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100">
-                <ArrowUpRight className="size-3.5" />
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-3 px-1">
+              <span className="font-medium text-[13px] text-foreground capitalize tracking-[-0.01em]">
+                {item.title}
               </span>
-            </FramePanel>
-          </Frame>
+              <FrameMeta>{counts[item.title] ?? item.number} blocks</FrameMeta>
+            </div>
+          </a>
         ))}
       </div>
-    </SignalSection>
+    </div>
   );
 }

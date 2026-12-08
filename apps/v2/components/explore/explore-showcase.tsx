@@ -176,17 +176,17 @@ export function ExploreShowcase({
 
   return (
     <div className="lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:gap-8">
-      {/* The column stretches to the grid's height so its rule runs to the
-          section end; only the inner list is sticky. */}
-      <aside className="hidden border-e lg:block">
-        <div className="no-scrollbar sticky top-[calc(var(--header-height)+0.75rem+1px)] max-h-[calc(100svh-var(--header-height)-1.5rem)] overflow-y-auto py-8 pe-4">
+      {/* The column stretches to the grid's height; only the inner list is
+          sticky. */}
+      <aside className="hidden lg:block">
+        <div className="no-scrollbar sticky top-[calc(var(--header-height)+var(--canvas-inset,0.75rem)+1px)] max-h-[calc(100svh-var(--header-height)-1.5rem)] overflow-y-auto py-8 pe-4">
           {nav}
         </div>
       </aside>
 
       <div className="min-w-0 pt-6 pb-16 md:pb-24 lg:pt-8">
         {/* Toolbar — sticky under the header while browsing (md+). */}
-        <div className="relative z-20 mb-8 rounded-2xl border bg-frame/90 p-1 backdrop-blur-xl md:sticky md:top-[calc(var(--header-height)+0.75rem+1px)]">
+        <div className="relative z-20 mb-8 rounded-2xl border bg-frame/90 p-1 backdrop-blur-xl md:sticky md:top-[calc(var(--header-height)+var(--canvas-inset,0.75rem)+1px)]">
           <div className="flex flex-wrap items-center gap-1">
             <Sheet onOpenChange={setNavOpen} open={navOpen}>
               <SheetTrigger

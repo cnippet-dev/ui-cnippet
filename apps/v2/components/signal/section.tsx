@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Kicker } from "./kicker";
-import { Rule } from "./rule";
 
 /** Horizontal gutter + max width shared by every Signal section. */
 export const CONTAINER =
@@ -15,13 +14,12 @@ type SignalSectionProps = {
   index?: string;
   kicker: string;
   lead?: ReactNode;
-  rule?: boolean;
   title: ReactNode;
 };
 
 /**
- * A homepage section: node rule → `// 03 — kicker` → display title → lead →
- * content. Titles may carry one `<em>` voice phrase.
+ * A homepage section: `// 03 — kicker` → display title → lead → content.
+ * No divider line; sections are separated by space alone.
  */
 export function SignalSection({
   actions,
@@ -31,12 +29,10 @@ export function SignalSection({
   index,
   kicker,
   lead,
-  rule = true,
   title,
 }: SignalSectionProps) {
   return (
     <section className="scroll-mt-(--header-height)" id={id}>
-      {rule ? <Rule /> : null}
       <div className={cn(CONTAINER, "py-16 md:py-24", className)}>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex max-w-2xl flex-col gap-4">

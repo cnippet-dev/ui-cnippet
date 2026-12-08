@@ -487,7 +487,7 @@ export function ThemesShowcase() {
   return (
     <div suppressHydrationWarning>
       {/* Toolbar — sticky under the header while previewing. */}
-      <div className="sticky top-[calc(var(--header-height)+1px)] z-20 -mx-2 rounded-2xl border bg-frame/90 p-1 backdrop-blur-xl md:top-[calc(var(--header-height)+0.75rem+1px)]">
+      <div className="sticky top-[calc(var(--header-height)+1px)] z-20 -mx-2 rounded-2xl border bg-frame/90 p-1 backdrop-blur-xl">
         <div className="flex flex-col gap-1 xl:flex-row xl:items-center">
           <div className="no-scrollbar -my-1 flex items-center gap-0.5 overflow-x-auto py-1">
             <span className="shrink-0 ps-2 pe-1.5 font-mono text-[11px] text-faint">

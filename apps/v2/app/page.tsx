@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Blocks from "@/components/blocks";
 import Components from "@/components/components";
 import { Charts } from "@/components/home/charts";
 import { Closing } from "@/components/home/closing";
@@ -55,7 +54,7 @@ const jsonLd = {
 
 export default function HomePage() {
   return (
-    <SiteShell>
+    <SiteShell bleed>
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         type="application/ld+json"
@@ -66,7 +65,6 @@ export default function HomePage() {
       <Components />
       <Charts />
       <HomeThemes />
-      <Blocks />
       <Closing />
     </SiteShell>
   );

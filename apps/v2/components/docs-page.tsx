@@ -4,7 +4,6 @@ import { DocsSidebar, type PageTree } from "@/components/docs-sidebar";
 import { DocsToc } from "@/components/docs-toc";
 import { DocsTopBar } from "@/components/docs-topbar";
 import { PrefetchLink } from "@/components/prefetch-link";
-import { Canvas } from "@/components/signal/canvas";
 import { Kicker } from "@/components/signal/kicker";
 
 type Neighbour = { url: string; name?: ReactNode } | null | undefined;
@@ -23,8 +22,8 @@ type DocsPageProps = {
 };
 
 /**
- * The Signal docs page: sidebar on the chrome, content on the canvas, TOC as a
- * rail inside the canvas. Shared by /docs, /ui and /motion.
+ * The docs page: sidebar, article and TOC as three plain columns on one flat
+ * surface. Shared by /docs, /ui, /motion and /charts.
  */
 export function DocsPage({
   actions,
@@ -43,50 +42,46 @@ export function DocsPage({
     <>
       <DocsSidebar tree={tree} />
 
-      {/* No overflow clip: the sticky topbar paints a chrome mask just
-          outside the canvas to keep the rounded top while scrolling. */}
-      <Canvas data-slot="docs">
+      <div className="flex min-w-0 flex-1 flex-col" data-slot="docs">
         <DocsTopBar
           next={neighbours.next}
           previous={neighbours.previous}
           tree={tree}
         />
 
-        <div className="grid min-w-0 flex-1 xl:grid-cols-[minmax(0,1fr)_15rem]">
-          <article className="mx-auto flex w-full min-w-0 max-w-3xl flex-col px-5 pt-10 pb-16 sm:px-8 lg:pt-14">
-            <header className="flex flex-col gap-3 border-b pb-8">
-              <Kicker>{kicker}</Kicker>
-              <h1 className="text-balance font-heading font-semibold text-[32px] leading-[1.1] tracking-[-0.035em] md:text-[40px]">
-                {title}
-              </h1>
-              {description ? (
-                <p className="text-pretty text-[16px] text-muted-foreground leading-relaxed md:text-[17px]">
-                  {description}
-                </p>
-              ) : null}
-              {meta}
-              {actions ? (
-                <div className="flex flex-wrap items-center gap-2 pt-2">
-                  {actions}
-                </div>
-              ) : null}
-            </header>
+        <article className="mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col pt-8 pb-20 lg:px-10 lg:pt-10">
+          <header className="flex flex-col gap-3">
+            <Kicker>{kicker}</Kicker>
+            <h1 className="text-balance font-heading font-semibold text-[32px] leading-[1.1] tracking-[-0.035em] md:text-[40px]">
+              {title}
+            </h1>
+            {description ? (
+              <p className="text-pretty text-[16px] text-muted-foreground leading-relaxed md:text-[17px]">
+                {description}
+              </p>
+            ) : null}
+            {meta}
+            {actions ? (
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                {actions}
+              </div>
+            ) : null}
+          </header>
 
-            <div className="w-full flex-1 pt-8 text-[15px]">{children}</div>
+          <div className="w-full flex-1 pt-10 text-[15px]">{children}</div>
 
-            <PrevNext
-              next={neighbours.next ?? null}
-              previous={neighbours.previous ?? null}
-            />
-          </article>
+          <PrevNext
+            next={neighbours.next ?? null}
+            previous={neighbours.previous ?? null}
+          />
+        </article>
+      </div>
 
-          {hasToc ? (
-            <aside className="no-scrollbar sticky top-[calc(var(--header-height)+var(--docs-topbar-height))] hidden max-h-[calc(100svh-var(--header-height)-var(--docs-topbar-height))] self-start overflow-y-auto py-14 pe-6 xl:block">
-              <DocsToc toc={toc ?? []} />
-            </aside>
-          ) : null}
-        </div>
-      </Canvas>
+      {/* Mirrors the sidebar. The column stays even on a page with no
+          headings, so the article is the same width on every page. */}
+      <aside className="no-scrollbar sticky top-(--header-height) hidden max-h-[calc(100svh-var(--header-height))] w-56 shrink-0 self-start overflow-y-auto ps-6 pt-10 pb-12 xl:block">
+        {hasToc ? <DocsToc toc={toc ?? []} /> : null}
+      </aside>
     </>
   );
 }
@@ -104,10 +99,7 @@ function PrevNext({
     "group/pn flex flex-1 flex-col gap-1 rounded-2xl border bg-frame px-4 py-3.5 transition-colors duration-150 hover:border-border-strong";
 
   return (
-    <nav
-      aria-label="Pagination"
-      className="mt-16 grid gap-3 border-t pt-8 sm:grid-cols-2"
-    >
+    <nav aria-label="Pagination" className="mt-20 grid gap-3 sm:grid-cols-2">
       {previous ? (
         <PrefetchLink className={card} href={previous.url}>
           <span className="flex items-center gap-1.5 font-mono text-[11px] text-faint">

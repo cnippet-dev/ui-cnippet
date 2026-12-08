@@ -8,24 +8,38 @@ type Stat = { label: string; value: ReactNode };
 
 /**
  * Hero for inner marketing pages (explore, themes). Same texture and type as
- * the homepage hero, shorter, with an optional aside and a stat strip.
+ * the homepage hero, shorter, with an optional aside and a stat strip. `flat`
+ * is the version for a `bleed` shell: no dot texture, and the stats sit in one
+ * rounded box instead of under a full-width rule.
  */
 export function PageHero({
   aside,
+  flat = false,
   kicker,
   lead,
   stats,
   title,
 }: {
   aside?: ReactNode;
+  flat?: boolean;
   kicker: string;
   lead?: ReactNode;
   stats?: Stat[];
   title: ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden md:rounded-t-canvas">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dot-field" />
+    <section
+      className={cn(
+        "relative isolate overflow-hidden",
+        !flat && "md:rounded-t-canvas",
+      )}
+    >
+      {flat ? null : (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-dot-field"
+        />
+      )}
 
       <div
         aria-hidden="true"
@@ -58,16 +72,24 @@ export function PageHero({
       </div>
 
       {stats?.length ? (
-        <div className="relative border-t">
-          <Nodes />
-          <dl className={cn(CONTAINER, "grid grid-cols-2 md:grid-cols-4")}>
+        <div className={cn("relative", flat ? CONTAINER : "border-t")}>
+          {flat ? null : <Nodes />}
+          <dl
+            className={cn(
+              "grid grid-cols-2 md:grid-cols-4",
+              flat ? "rounded-2xl border" : CONTAINER,
+            )}
+          >
             {stats.map((stat, i) => (
               <div
                 className={cn(
                   "flex items-baseline gap-2.5 py-5",
-                  i % 2 === 1 && "ps-6 max-md:border-s",
+                  flat && "px-5 md:px-8",
+                  i % 2 === 1 && "max-md:border-s",
+                  i % 2 === 1 && !flat && "ps-6",
                   i >= 2 && "max-md:border-t",
-                  i > 0 && "md:border-s md:ps-8",
+                  i > 0 && "md:border-s",
+                  i > 0 && !flat && "md:ps-8",
                 )}
                 key={stat.label}
               >
