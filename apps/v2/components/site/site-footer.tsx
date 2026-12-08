@@ -19,7 +19,7 @@ const COLUMNS = [
   {
     links: [
       { href: "/explore", label: "Components" },
-      { href: "/explore?section=text-animations", label: "Motion" },
+      { href: "/motion", label: "Motion" },
       { href: "/themes", label: "Themes" },
       { href: "/playground", label: "Playground" },
     ],
@@ -28,8 +28,9 @@ const COLUMNS = [
   {
     links: [
       { href: "https://github.com/cnippet-dev/ui-cnippet", label: "GitHub" },
-      { href: "https://x.com/cnippetdev", label: "X / Twitter" },
+      { href: "https://x.com/cnippet", label: "X / Twitter" },
       { href: "https://blocks.cnippet.dev", label: "Blocks" },
+      { href: "https://dashboard.cnippet.dev", label: "Dashboard" },
     ],
     title: "community",
   },
@@ -102,13 +103,17 @@ export function SiteFooter({
         <div className="ms-auto flex items-center gap-4">
           <PrefetchLink
             className="font-mono text-[11px] text-faint transition-colors hover:text-foreground"
-            href="/legal/privacy"
+            href="https://www.cnippet.dev/legal/privacy"
+            rel="noreferrer"
+            target="_blank"
           >
             privacy
           </PrefetchLink>
           <PrefetchLink
             className="font-mono text-[11px] text-faint transition-colors hover:text-foreground"
-            href="/legal/terms"
+            href="https://www.cnippet.dev/legal/terms"
+            rel="noreferrer"
+            target="_blank"
           >
             terms
           </PrefetchLink>

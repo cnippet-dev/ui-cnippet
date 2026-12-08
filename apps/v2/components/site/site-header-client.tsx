@@ -18,7 +18,13 @@ import {
   MenuTrigger,
 } from "@/registry/default/ui/menu";
 import { Brand } from "./brand";
-import { GITHUB_URL, isActive, NAV_ITEMS, type NavGroup } from "./nav";
+import {
+  externalProps,
+  GITHUB_URL,
+  isActive,
+  NAV_ITEMS,
+  type NavGroup,
+} from "./nav";
 
 const pill =
   "inline-flex h-8 items-center gap-1 rounded-lg px-3 font-medium text-[13px] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring";
@@ -56,7 +62,11 @@ function NavDropdown({
             className="flex-col items-start gap-0.5 py-2"
             key={link.href}
             render={
-              <PrefetchLink className="cursor-pointer" href={link.href} />
+              <PrefetchLink
+                className="cursor-pointer"
+                href={link.href}
+                {...externalProps(link.href)}
+              />
             }
           >
             <span className="font-medium text-[13px] text-foreground">
@@ -227,6 +237,7 @@ export function SiteHeaderClient({
                         <PrefetchLink
                           className="flex items-center justify-between gap-4 rounded-lg px-3 py-2 text-[15px] text-foreground hover:bg-accent"
                           href={link.href}
+                          {...externalProps(link.href)}
                         >
                           {link.label}
                           <span className="truncate text-[12px] text-muted-foreground">

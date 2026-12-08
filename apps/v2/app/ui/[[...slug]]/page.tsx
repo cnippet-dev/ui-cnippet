@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { DocsCopyPage } from "@/components/docs-copy-page";
 import { DocsPage } from "@/components/docs-page";
+import { UsedInBlocks } from "@/components/used-in-blocks";
 import { twitterBase } from "@/lib/config";
 import { hasRegistryItem } from "@/lib/llm/page-to-markdown";
 import { source } from "@/lib/source";
@@ -93,6 +94,7 @@ export default async function UIPage(props: {
       }
       description={doc.description}
       kicker={params.slug[0]?.replace(/-/g, " ") ?? "components"}
+      meta={itemName ? <UsedInBlocks component={itemName} /> : null}
       neighbours={neighbours}
       title={doc.title}
       toc={doc.toc}

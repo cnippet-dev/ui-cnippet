@@ -14,6 +14,8 @@ type DocsPageProps = {
   children: ReactNode;
   description?: string;
   kicker: string;
+  /** A small line under the description, above the actions. */
+  meta?: ReactNode;
   neighbours: { next?: Neighbour; previous?: Neighbour };
   title: ReactNode;
   toc?: { title?: ReactNode; url: string; depth: number }[];
@@ -29,6 +31,7 @@ export function DocsPage({
   children,
   description,
   kicker,
+  meta,
   neighbours,
   title,
   toc,
@@ -61,6 +64,7 @@ export function DocsPage({
                   {description}
                 </p>
               ) : null}
+              {meta}
               {actions ? (
                 <div className="flex flex-wrap items-center gap-2 pt-2">
                   {actions}

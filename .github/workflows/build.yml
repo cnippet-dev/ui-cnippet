@@ -38,3 +38,7 @@ jobs:
 
       - name: Run build
         run: bun run build
+
+      - name: Check internal links
+        run: bun run links:check
+        working-directory: apps/v2

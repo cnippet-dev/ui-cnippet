@@ -27,6 +27,6 @@ export const appConfig = {
 // Spread into every page's `twitter` metadata: a page's object replaces the layout's.
 export const twitterBase = {
   card: "summary_large_image" as const,
-  creator: "@cnippet_dev",
+  creator: "@cnippet",
   images: ["/twitter-image.png"],
 };

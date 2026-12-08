@@ -9,24 +9,27 @@ import {
   FrameTitle,
 } from "@/components/signal/frame";
 import { SignalSection } from "@/components/signal/section";
+import { blockCounts } from "@/lib/blocks-registry";
 import { Button } from "@/registry/default/ui/button";
 
 const BLOCKS_URL = "https://blocks.cnippet.dev/?ref=ui.cnippet.dev";
 
-// Mirrors the section list (and counts) on blocks.cnippet.dev — each title
-// has a matching preview image on Cloudinary.
+// Mirrors the section list on blocks.cnippet.dev — each title has a matching
+// preview image on Cloudinary. `number` is only the fallback count, used when
+// the Blocks registry cannot be reached at build time.
 const blocks = [
-  { number: "8", title: "hero" },
-  { number: "5", title: "feature" },
-  { number: "4", title: "pricing" },
-  { number: "4", title: "testimonial" },
-  { number: "6", title: "blog" },
-  { label: "FAQ", number: "5", title: "faq" },
-  { number: "4", title: "contact" },
-  { number: "7", title: "footer" },
+  { number: 7, title: "hero" },
+  { number: 6, title: "feature" },
+  { number: 4, title: "pricing" },
+  { number: 4, title: "testimonial" },
+  { number: 6, title: "blog" },
+  { label: "FAQ", number: 4, title: "faq" },
+  { number: 2, title: "contact" },
+  { number: 7, title: "footer" },
 ];
 
-export default function Blocks() {
+export default async function Blocks() {
+  const counts = await blockCounts();
   return (
     <SignalSection
       actions={
@@ -73,7 +76,7 @@ export default function Blocks() {
                   {item.label ?? item.title}
                 </a>
               </FrameTitle>
-              <FrameMeta>{item.number} blocks</FrameMeta>
+              <FrameMeta>{counts[item.title] ?? item.number} blocks</FrameMeta>
             </FrameHeader>
             <FramePanel>
               <Image

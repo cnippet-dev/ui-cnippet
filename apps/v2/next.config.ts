@@ -1,7 +1,25 @@
+import { readdirSync } from "node:fs";
 import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
 
 const withMDX = createMDX();
+
+// /ui/button → /ui/actions/button, so other sites can link to a component
+// without knowing its group. One redirect per page in content/ui.
+const shortUiRedirects = readdirSync("content/ui", { withFileTypes: true })
+  .filter((group) => group.isDirectory())
+  .flatMap((group) =>
+    readdirSync(`content/ui/${group.name}`)
+      .filter((file) => file.endsWith(".mdx"))
+      .map((file) => {
+        const name = file.slice(0, -".mdx".length);
+        return {
+          destination: `/ui/${group.name}/${name}`,
+          permanent: false,
+          source: `/ui/${name}`,
+        };
+      }),
+  );
 
 const nextConfig: NextConfig = {
   // Dev-only: streamed responses through Next's gzip trigger a
@@ -42,6 +60,8 @@ const nextConfig: NextConfig = {
       source: "/license",
     },
     { destination: "/motion", permanent: true, source: "/mo" },
+    // The optional catch-all is static with no empty slug, so /ui never reaches the page.
+    { destination: "/explore", permanent: false, source: "/ui" },
     { destination: "/", permanent: true, source: "/forgot-password" },
     {
       destination: "/motion/text-animations/text-reveal",
@@ -59,6 +79,7 @@ const nextConfig: NextConfig = {
       permanent: true,
       source: "/ui/data/chart",
     },
+    ...shortUiRedirects,
   ],
   // `/ui/data/accordion.md` → markdown version of the page for LLMs.
   rewrites: async () =>

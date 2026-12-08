@@ -11,7 +11,7 @@
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](./CONTRIBUTING.md)
   [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue?style=flat-square)](https://www.typescriptlang.org/)
 
-  **[Live Demo](https://play.cnippet.dev)** · **[Documentation](https://ui.cnippet.dev)** · **[Discord](https://discord.gg/cnippet)** · **[Twitter](https://twitter.com/cnippetui)**
+  **[Live Demo](https://play.cnippet.dev)** · **[Documentation](https://ui.cnippet.dev)** · **[Discord](https://discord.gg/cnippet)** · **[Twitter](https://x.com/cnippet)**
 </div>
 
 ---
