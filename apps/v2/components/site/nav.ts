@@ -79,7 +79,6 @@ export const NAV_ITEMS: NavItem[] = [
     match: ["/docs", "/ui", "/motion", "/charts"],
   },
   { href: "/themes", label: "Themes", match: ["/themes"] },
-  { href: "/playground", label: "Playground", match: ["/playground"] },
 ];
 
 export const GITHUB_URL = "https://github.com/cnippet-dev/ui-cnippet";

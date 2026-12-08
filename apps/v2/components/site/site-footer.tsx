@@ -21,7 +21,6 @@ const COLUMNS = [
       { href: "/explore", label: "Components" },
       { href: "/motion", label: "Motion" },
       { href: "/themes", label: "Themes" },
-      { href: "/playground", label: "Playground" },
     ],
     title: "product",
   },

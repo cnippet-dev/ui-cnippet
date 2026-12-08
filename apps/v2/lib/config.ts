@@ -12,10 +12,6 @@ export const appConfig = {
       label: "Explore",
     },
     {
-      href: "/playground",
-      label: "Playground",
-    },
-    {
       href: "/themes",
       label: "Themes",
     },

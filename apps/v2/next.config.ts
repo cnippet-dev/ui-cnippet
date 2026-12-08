@@ -63,6 +63,8 @@ const nextConfig: NextConfig = {
     // The optional catch-all is static with no empty slug, so /ui never reaches the page.
     { destination: "/explore", permanent: false, source: "/ui" },
     { destination: "/", permanent: true, source: "/forgot-password" },
+    // The playground was removed; old links land on the component browser.
+    { destination: "/explore", permanent: true, source: "/playground" },
     {
       destination: "/motion/text-animations/text-reveal",
       permanent: false,
