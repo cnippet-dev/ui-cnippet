@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Section, SectionBody, SectionHeader } from "@/components/home/section";
 import { PrefetchLink } from "@/components/prefetch-link";
+import { COUNTS } from "@/lib/registry-counts";
 import { cn } from "@/lib/utils";
 import FlipWordsHero from "@/registry/default/motion-variants/m-flip-words-1";
 import MorphingTextHero from "@/registry/default/motion-variants/m-morphing-text-1";
@@ -95,7 +96,7 @@ export default function MotionComponents() {
     <Section id="motion">
       <SectionHeader
         index="04"
-        meta="[40+ animations]"
+        meta={`[${COUNTS.motion} animations]`}
         title="Interfaces in motion"
       />
 
@@ -103,7 +104,7 @@ export default function MotionComponents() {
         <div className="border-b border-dashed px-5 py-6 sm:px-8">
           <p className="max-w-md text-[14px] text-muted-foreground leading-relaxed">
             Text and scroll animations for headlines, badges, and status — drop
-            in and go. Ten of forty-plus, live below.
+            in and go. Ten of {COUNTS.motion}, live below.
           </p>
         </div>
 

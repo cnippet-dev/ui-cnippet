@@ -18,7 +18,13 @@ import {
   MenuTrigger,
 } from "@/registry/default/ui/menu";
 import { Brand } from "./brand";
-import { GITHUB_URL, isActive, NAV_ITEMS, type NavGroup } from "./nav";
+import {
+  externalProps,
+  GITHUB_URL,
+  isActive,
+  NAV_ITEMS,
+  type NavGroup,
+} from "./nav";
 
 const pill =
   "inline-flex h-8 items-center gap-1 rounded-lg px-3 font-medium text-[13px] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring";
@@ -56,7 +62,11 @@ function NavDropdown({
             className="flex-col items-start gap-0.5 py-2"
             key={link.href}
             render={
-              <PrefetchLink className="cursor-pointer" href={link.href} />
+              <PrefetchLink
+                className="cursor-pointer"
+                href={link.href}
+                {...externalProps(link.href)}
+              />
             }
           >
             <span className="font-medium text-[13px] text-foreground">
@@ -79,12 +89,16 @@ function NavDropdown({
  * - `chrome` (docs): on the chrome plane above sidebar + canvas; the active
  *   route is lifted into a canvas-coloured pill.
  * - `canvas` (marketing): inside the top of the rounded canvas, transparent
- *   over the hero until the page scrolls.
+ *   over the hero until the page scrolls. `flush` is the same header on a
+ *   page with no inset: it sticks to the very top, and blurs what scrolls
+ *   under it instead of drawing a line.
  */
 export function SiteHeaderClient({
+  flush = false,
   placement = "chrome",
   search,
 }: {
+  flush?: boolean;
   placement?: "chrome" | "canvas";
   search?: ReactNode;
 }) {
@@ -116,7 +130,7 @@ export function SiteHeaderClient({
           ? // Sticks at the canvas inset so the panel keeps its rounded top
             // while scrolling. The border is reserved (transparent) so the
             // height never changes; the visible fill lives on the layer below.
-            "top-0 border-transparent border-b md:top-3"
+            cn("top-0 border-transparent border-b", !flush && "md:top-3")
           : // No scroll rule: the docs topbar sticks right below and draws
             // the canvas's rounded top against the chrome.
             "top-0 bg-chrome/80 backdrop-blur-xl",
@@ -130,7 +144,10 @@ export function SiteHeaderClient({
         <div
           aria-hidden
           className={cn(
-            "pointer-events-none absolute inset-x-0 top-0 -bottom-px -z-10 border-b bg-background transition-opacity duration-300 ease-out md:rounded-t-canvas md:shadow-[0_0_0_1px_var(--canvas-edge),0_0_0_13px_var(--chrome)] md:[clip-path:inset(-13px_-13px_0_-13px)]",
+            "pointer-events-none absolute inset-x-0 top-0 -bottom-px -z-10 transition-opacity duration-300 ease-out",
+            flush
+              ? "bg-background/80 backdrop-blur-xl"
+              : "border-b bg-background md:rounded-t-canvas md:shadow-[0_0_0_1px_var(--canvas-edge),0_0_0_13px_var(--chrome)] md:[clip-path:inset(-13px_-13px_0_-13px)]",
             scrolled ? "opacity-100" : "opacity-0",
           )}
         />
@@ -208,7 +225,7 @@ export function SiteHeaderClient({
       {menuOpen ? (
         <nav
           className={cn(
-            "max-h-[calc(100svh-var(--header-height))] overflow-y-auto border-t px-4 pt-3 pb-6 lg:hidden",
+            "h-[calc(100svh-var(--header-height))] overflow-y-auto px-4 pt-3 pb-6 lg:hidden",
             inCanvas ? "bg-background" : "bg-chrome",
           )}
           id="mobile-nav"
@@ -227,6 +244,7 @@ export function SiteHeaderClient({
                         <PrefetchLink
                           className="flex items-center justify-between gap-4 rounded-lg px-3 py-2 text-[15px] text-foreground hover:bg-accent"
                           href={link.href}
+                          {...externalProps(link.href)}
                         >
                           {link.label}
                           <span className="truncate text-[12px] text-muted-foreground">

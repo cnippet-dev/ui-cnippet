@@ -7,7 +7,7 @@ import { Tabs, TabsList, TabsTab } from "@/registry/default/ui/tabs";
 
 function PreviewSlot({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full" data-slot="preview">
+    <div className="contents" data-slot="preview">
       {children}
     </div>
   );

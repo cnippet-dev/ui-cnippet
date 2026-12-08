@@ -12,7 +12,6 @@ const navigationLinks = [
   { href: "/docs/introduction", label: "Docs" },
   { href: "/explore", label: "Components" },
   { href: "/themes", label: "Themes" },
-  { href: "/playground", label: "Playground" },
 ];
 
 export function TopBar({

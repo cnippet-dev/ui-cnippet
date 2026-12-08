@@ -14,11 +14,9 @@ import {
 import { SignalSection } from "@/components/signal/section";
 import { SignalDot } from "@/components/signal/signal-dot";
 import { FlipWords } from "@/registry/default/motion/flip-words";
-import { LetterSwapHover } from "@/registry/default/motion/letter-swap-hover";
 import { ScrambleHover } from "@/registry/default/motion/scramble-hover";
 import { SlidingNumber } from "@/registry/default/motion/sliding-number";
 import { TextShimmer } from "@/registry/default/motion/text-shimmer";
-import { Typewriter } from "@/registry/default/motion/typewriter";
 import { Button } from "@/registry/default/ui/button";
 import { Field, FieldLabel } from "@/registry/default/ui/field";
 import {
@@ -144,28 +142,6 @@ const PREVIEWS = [
     ),
   },
   {
-    kind: "motion",
-    name: "typewriter",
-    render: (
-      <Typewriter
-        className="font-mono text-[13px]"
-        loop
-        text={["copy.", "paste.", "own it."]}
-        waitTime={1400}
-      />
-    ),
-  },
-  {
-    kind: "motion",
-    name: "letter-swap-hover",
-    render: (
-      <LetterSwapHover
-        className="w-fit cursor-default justify-start font-medium text-[15px]"
-        label="Hover me"
-      />
-    ),
-  },
-  {
     kind: "base ui",
     name: "meter",
     render: (
@@ -203,14 +179,10 @@ export function Install() {
   return (
     <SignalSection
       id="install"
-      index="02"
+      index="01"
       kicker="install"
       lead="The CLI writes source into components/ui/ and gets out of the way. No wrapper package, no hidden dependency, no lock-in."
-      title={
-        <>
-          One command. <em>Then it's yours.</em>
-        </>
-      }
+      title="One command. Then it's yours."
     >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Frame>

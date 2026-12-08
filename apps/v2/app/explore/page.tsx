@@ -3,7 +3,6 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Suspense } from "react";
 import { ExploreShowcase } from "@/components/explore/explore-showcase";
 import { PageHero } from "@/components/signal/page-hero";
-import { Rule } from "@/components/signal/rule";
 import { CONTAINER } from "@/components/signal/section";
 import { SiteShell } from "@/components/site/site-shell";
 import { twitterBase } from "@/lib/config";
@@ -121,8 +120,9 @@ export default function ExplorePage() {
   const total = variantEntries.length + motionCount + chartEntries.length;
 
   return (
-    <SiteShell>
+    <SiteShell bleed wide>
       <PageHero
+        flat
         kicker="explore"
         lead="Every variant in the library, rendered live. Scan, preview and copy the source — nothing hidden behind docs."
         stats={[
@@ -141,13 +141,7 @@ export default function ExplorePage() {
         }
       />
 
-      {/* Widens --container for the whole page, as the blocks gallery does. */}
-      <section
-        className="scroll-mt-(--header-height)"
-        data-container="wide"
-        id="browse"
-      >
-        <Rule />
+      <section className="scroll-mt-(--header-height)" id="browse">
         <div className={CONTAINER}>
           <NuqsAdapter>
             <Suspense>

@@ -1,84 +1,42 @@
-import { Check } from "lucide-react";
-import { Frame, FramePanel } from "@/components/signal/frame";
-import { SignalSection } from "@/components/signal/section";
-import { CodeAnalyseIcon, CommandIcon, PrototypeIcon } from "../icons";
+import { CONTAINER } from "@/components/signal/section";
+import { cn } from "@/lib/utils";
 
-const ARGUMENTS = [
+const PRINCIPLES = [
   {
-    bullets: [
-      "No compiled bundle, no version to upgrade around",
-      "Edit, rename, or delete any component freely",
-      "Every component ships as readable source",
-    ],
-    icon: CodeAnalyseIcon,
-    meta: "source",
+    body: "Every component ships as readable source. No compiled bundle, no version to upgrade around.",
     title: "Own the code",
   },
   {
-    bullets: [
-      "Base UI primitives for correct ARIA and focus",
-      "Full keyboard and screen-reader support",
-      "Style with your own Tailwind classes",
-    ],
-    icon: CommandIcon,
-    meta: "a11y",
+    body: "Base UI primitives handle ARIA, focus and the keyboard. You style them with your own Tailwind classes.",
     title: "Accessible by default",
   },
   {
-    bullets: [
-      "97 components, 40+ motion variants",
-      "A growing library of copy-paste blocks",
-      "MIT licensed, free forever",
-    ],
-    icon: PrototypeIcon,
-    meta: "scope",
+    body: "Components, motion, charts and copy-paste blocks. MIT licensed, free forever.",
     title: "A complete toolkit",
   },
 ];
 
+/** The three principles as one plain row under the hero's stats. */
 export function Why() {
   return (
-    <SignalSection
-      id="why"
-      index="01"
-      kicker="principles"
-      lead="No package to install, no runtime to fight. Just well-built source that drops into your project and stays out of your way."
-      title={
-        <>
-          Built to be <em>yours,</em> not rented.
-        </>
-      }
-    >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        {ARGUMENTS.map((argument) => (
-          <Frame key={argument.title} spotlight>
-            <FramePanel className="flex flex-col p-6">
-              <div className="flex items-center justify-between">
-                <span className="flex size-10 items-center justify-center rounded-xl border bg-frame text-foreground shadow-xs/4">
-                  <argument.icon className="size-5" />
-                </span>
-                <span className="font-mono text-[11px] text-faint">
-                  {`// ${argument.meta}`}
-                </span>
-              </div>
-              <h3 className="mt-8 font-display font-semibold text-[20px] tracking-[-0.03em]">
-                {argument.title}
-              </h3>
-              <ul className="mt-4 flex flex-col gap-2.5">
-                {argument.bullets.map((bullet) => (
-                  <li
-                    className="flex gap-2.5 text-[14px] text-muted-foreground leading-relaxed"
-                    key={bullet}
-                  >
-                    <Check className="mt-1 size-3.5 shrink-0 text-signal" />
-                    {bullet}
-                  </li>
-                ))}
-              </ul>
-            </FramePanel>
-          </Frame>
+    <section id="why">
+      <dl
+        className={cn(
+          CONTAINER,
+          "grid gap-8 pt-12 md:grid-cols-3 md:gap-12 md:pt-14",
+        )}
+      >
+        {PRINCIPLES.map((principle) => (
+          <div key={principle.title}>
+            <dt className="font-display font-semibold text-[17px] tracking-[-0.02em]">
+              {principle.title}
+            </dt>
+            <dd className="mt-2 max-w-sm text-[15px] text-muted-foreground leading-relaxed">
+              {principle.body}
+            </dd>
+          </div>
         ))}
-      </div>
-    </SignalSection>
+      </dl>
+    </section>
   );
 }

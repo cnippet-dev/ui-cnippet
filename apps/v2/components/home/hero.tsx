@@ -3,18 +3,18 @@ import { CopyCommand } from "@/components/home/copy-command";
 import { HERO_SNIPPETS } from "@/components/home/hero-snippets";
 import { HeroStage } from "@/components/home/hero-stage";
 import { PrefetchLink } from "@/components/prefetch-link";
-import { Nodes } from "@/components/signal/rule";
 import { CONTAINER } from "@/components/signal/section";
 import { SignalDot } from "@/components/signal/signal-dot";
 import { highlightCode } from "@/lib/highlight-code";
+import { COUNTS } from "@/lib/registry-counts";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
 
 const STATS = [
-  { label: "components", value: "97" },
-  { label: "motion variants", value: "40+" },
+  { label: "components", value: String(COUNTS.total) },
+  { label: "motion", value: String(COUNTS.motion) },
+  { label: "charts", value: String(COUNTS.charts) },
   { label: "license", value: "MIT" },
-  { label: "forever", value: "$0" },
 ];
 
 /** Staggered entry — each child rises 60ms after the previous one. */
@@ -33,13 +33,7 @@ const rise = (step: number) =>
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden md:rounded-t-canvas">
-      {/* Texture: a dot grid fading down from the top edge, wider and deeper
-          than the default so it reaches the stat strip. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-dot-field [--dot-field-h:130%] [--dot-field-w:60%]"
-      />
+    <section className="relative isolate overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 -top-40 -z-10 mx-auto h-80 max-w-3xl rounded-full bg-signal-soft blur-3xl"
@@ -48,7 +42,7 @@ export function Hero() {
       <div
         className={cn(
           CONTAINER,
-          "grid grid-cols-1 items-center gap-14 pt-[calc(var(--header-height)+3rem)] pb-20 md:pt-[calc(var(--header-height)+4.5rem)] md:pb-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12",
+          "grid grid-cols-1 items-center gap-14 pt-[calc(var(--header-height)+3rem)] pb-16 md:pt-[calc(var(--header-height)+4.5rem)] md:pb-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12",
         )}
       >
         <div className="flex flex-col items-start">
@@ -87,9 +81,9 @@ export function Hero() {
               rise(2),
             )}
           >
-            97 production-ready components you copy, paste and own. Built on
-            Base UI primitives, styled with Tailwind CSS — accessible by
-            default, yours to bend.
+            {COUNTS.total} production-ready components you copy, paste and own.
+            Built on Base UI primitives, styled with Tailwind CSS — accessible
+            by default, yours to bend.
           </p>
 
           <div
@@ -120,17 +114,16 @@ export function Hero() {
         <HeroPlayground className={rise(3)} />
       </div>
 
-      {/* Stat strip — hairline cells, numbers in display type. */}
-      <div className="relative border-t">
-        <Nodes />
-        <dl className={cn(CONTAINER, "grid grid-cols-2 md:grid-cols-4")}>
+      {/* Stats — one rounded box, numbers in display type. */}
+      <div className={CONTAINER}>
+        <dl className="grid grid-cols-2 rounded-2xl border md:grid-cols-4">
           {STATS.map((stat, i) => (
             <div
               className={cn(
-                "flex items-baseline gap-2.5 py-6 md:py-7",
-                i % 2 === 1 && "ps-6 max-md:border-s",
+                "flex items-baseline gap-2.5 px-5 py-6 md:px-8 md:py-7",
+                i % 2 === 1 && "max-md:border-s",
                 i >= 2 && "max-md:border-t",
-                i > 0 && "md:border-s md:ps-8",
+                i > 0 && "md:border-s",
               )}
               key={stat.label}
             >

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FullWidthBorder } from "@/components/layout/full-width-border";
+import { COUNTS } from "@/lib/registry-counts";
 
 const products = [
   {
@@ -7,8 +8,7 @@ const products = [
     bg: "bg-cnippet-orange/5 dark:bg-cnippet-orange/10",
     border: "border-cnippet-orange/20",
     count: "100+",
-    description:
-      "57 core components and 40 motion animations — copy them into your project and own the code completely. No npm package to fight, no lock-in.",
+    description: `${COUNTS.core} core components, ${COUNTS.motion} motion animations and ${COUNTS.charts} charts — copy them into your project and own the code completely. No npm package to fight, no lock-in.`,
     href: "/explore",
     items: [
       "Button",

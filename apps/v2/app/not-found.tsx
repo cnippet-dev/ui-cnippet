@@ -7,12 +7,8 @@ import { Button } from "@/registry/default/ui/button";
 
 export default function NotFound() {
   return (
-    <SiteShell>
-      <section className="relative isolate flex flex-1 items-center justify-center overflow-hidden px-4 pt-[calc(var(--header-height)+7rem)] pb-28 md:rounded-t-canvas">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-dot-field"
-        />
+    <SiteShell bleed>
+      <section className="relative isolate flex flex-1 items-center justify-center overflow-hidden px-4 pt-[calc(var(--header-height)+7rem)] pb-28">
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grain" />
         <span
           aria-hidden="true"

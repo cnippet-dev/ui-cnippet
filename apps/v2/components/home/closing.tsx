@@ -2,8 +2,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CopyCommand } from "@/components/home/copy-command";
 import { PrefetchLink } from "@/components/prefetch-link";
 import { Kicker } from "@/components/signal/kicker";
-import { Rule } from "@/components/signal/rule";
 import { CONTAINER, SectionTitle } from "@/components/signal/section";
+import { COUNTS_LINE } from "@/lib/registry-counts";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
 
@@ -29,7 +29,6 @@ const PATHS = [
 export function Closing() {
   return (
     <section id="start">
-      <Rule />
       <div className={cn(CONTAINER, "py-16 md:py-24")}>
         <div
           className="relative isolate overflow-hidden rounded-3xl border bg-frame px-6 py-16 text-center md:px-12 md:py-24"
@@ -46,12 +45,12 @@ export function Closing() {
           />
 
           <div className="relative z-2 mx-auto flex max-w-2xl flex-col items-center">
-            <Kicker index="06">get started</Kicker>
+            <Kicker index="05">get started</Kicker>
             <SectionTitle className="mt-5 text-[40px] md:text-[60px]">
               Ready to <em>stop rebuilding?</em>
             </SectionTitle>
             <p className="mt-5 max-w-md text-balance text-[16px] text-muted-foreground leading-relaxed md:text-[17px]">
-              97 components, 40+ motion variants — MIT licensed, $0 forever.
+              {COUNTS_LINE} — MIT licensed, $0 forever.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-2.5">
               <Button

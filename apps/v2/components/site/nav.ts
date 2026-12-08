@@ -9,15 +9,37 @@ export type NavGroup = { items: NavLink[]; label: string; match: string[] };
 export type NavItem = NavGroup | (NavLink & { match: string[] });
 
 export const NAV_ITEMS: NavItem[] = [
+  // Product switcher: the same three entries on UI, Blocks and Dashboard.
   {
     items: [
       {
-        description: "900+ copy-paste component variants",
+        description: "The component library everything is built on",
+        href: "/",
+        label: "Cnippet UI",
+      },
+      {
+        description: "Copy-paste marketing and app blocks",
+        href: "https://blocks.cnippet.dev",
+        label: "Cnippet Blocks",
+      },
+      {
+        description: "Complete admin screens built on Cnippet UI",
+        href: "https://dashboard.cnippet.dev",
+        label: "Cnippet Dashboard",
+      },
+    ],
+    label: "Cnippet",
+    match: [],
+  },
+  {
+    items: [
+      {
+        description: "Copy-paste component variants",
         href: "/explore?section=core",
         label: "Components",
       },
       {
-        description: "51 text and scroll animations",
+        description: "Text and scroll animations",
         href: "/explore?section=text-animations",
         label: "Motion",
       },
@@ -57,10 +79,16 @@ export const NAV_ITEMS: NavItem[] = [
     match: ["/docs", "/ui", "/motion", "/charts"],
   },
   { href: "/themes", label: "Themes", match: ["/themes"] },
-  { href: "/playground", label: "Playground", match: ["/playground"] },
 ];
 
 export const GITHUB_URL = "https://github.com/cnippet-dev/ui-cnippet";
+
+/** Sibling sites open in a new tab. */
+export function externalProps(href: string) {
+  return href.startsWith("http")
+    ? ({ rel: "noreferrer", target: "_blank" } as const)
+    : {};
+}
 
 export function isActive(pathname: string, match: string[]) {
   return match.some((m) => pathname === m || pathname.startsWith(`${m}/`));

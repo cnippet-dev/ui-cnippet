@@ -3,7 +3,6 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Suspense } from "react";
 import { Frame, FramePanel } from "@/components/signal/frame";
 import { PageHero } from "@/components/signal/page-hero";
-import { Rule } from "@/components/signal/rule";
 import { CONTAINER } from "@/components/signal/section";
 import { SiteShell } from "@/components/site/site-shell";
 import { ThemesShowcase } from "@/components/themes/themes-showcase";
@@ -50,7 +49,7 @@ export const metadata: Metadata = {
 
 export default function ThemesPage() {
   return (
-    <SiteShell>
+    <SiteShell bleed>
       <PageHero
         aside={
           <Frame>
@@ -93,6 +92,7 @@ export default function ThemesPage() {
             </FramePanel>
           </Frame>
         }
+        flat
         kicker="themes"
         lead="Switch colors, chart palettes and border radius. Watch every component below adapt, then copy the CSS straight into your project."
         stats={[
@@ -109,7 +109,6 @@ export default function ThemesPage() {
       />
 
       <section className="scroll-mt-(--header-height)" id="editor">
-        <Rule />
         <div className={cn(CONTAINER, "pt-10 pb-16 md:pb-24")}>
           <NuqsAdapter>
             <Suspense>

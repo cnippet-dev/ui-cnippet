@@ -487,7 +487,7 @@ export function ThemesShowcase() {
   return (
     <div suppressHydrationWarning>
       {/* Toolbar — sticky under the header while previewing. */}
-      <div className="sticky top-[calc(var(--header-height)+1px)] z-20 -mx-2 rounded-2xl border bg-frame/90 p-1 backdrop-blur-xl md:top-[calc(var(--header-height)+0.75rem+1px)]">
+      <div className="sticky top-[calc(var(--header-height)+1px)] z-20 -mx-2 rounded-2xl border bg-frame/90 p-1 backdrop-blur-xl">
         <div className="flex flex-col gap-1 xl:flex-row xl:items-center">
           <div className="no-scrollbar -my-1 flex items-center gap-0.5 overflow-x-auto py-1">
             <span className="shrink-0 ps-2 pe-1.5 font-mono text-[11px] text-faint">
@@ -572,11 +572,10 @@ export function ThemesShowcase() {
             size="icon-sm"
             variant="ghost"
           >
-            {resolvedTheme === "dark" ? (
-              <Sun className="size-3.5" />
-            ) : (
-              <Moon className="size-3.5" />
-            )}
+            {/* Both icons render and CSS picks one: the server cannot know
+                the theme, so choosing in JS breaks hydration in dark mode. */}
+            <Sun className="hidden size-3.5 dark:block" />
+            <Moon className="size-3.5 dark:hidden" />
           </Button>
         </div>
 
@@ -599,7 +598,8 @@ export function ThemesShowcase() {
           </TabsList>
 
           <TabsPanel value="components">
-            <div className="grid grid-cols-1 items-start gap-6 py-8 sm:grid-cols-2 xl:grid-cols-4">
+            {/* On phones the cards drop their own width caps and fill the column. */}
+            <div className="grid grid-cols-1 items-start gap-6 py-8 max-sm:*:*:max-w-none! sm:grid-cols-2 xl:grid-cols-4">
               <div className="min-w-0 space-y-6">
                 <CardCreate />
                 <div className="pb-4">

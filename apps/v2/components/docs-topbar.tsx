@@ -24,8 +24,8 @@ const iconButton =
   "inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground";
 
 /**
- * Sticky bar at the top of the docs canvas: mobile nav trigger, the path as a
- * mono breadcrumb, and prev/next.
+ * Sticky bar under the header on small screens, where the sidebar is hidden:
+ * nav trigger, the path as a mono breadcrumb, and prev/next. Gone from lg up.
  */
 export function DocsTopBar({ next, previous, tree }: DocsTopBarProps) {
   const pathname = usePathname();
@@ -34,7 +34,7 @@ export function DocsTopBar({ next, previous, tree }: DocsTopBarProps) {
 
   return (
     <div
-      className="sticky top-(--header-height) z-30 flex h-(--docs-topbar-height) items-center gap-2 border-b bg-background px-3 md:rounded-t-canvas md:px-4 md:shadow-[0_0_0_1px_var(--canvas-edge),0_0_0_12px_var(--chrome)] md:[clip-path:inset(-12px_-12px_0_-8px)]"
+      className="sticky top-(--header-height) z-30 -mx-4 flex h-(--docs-topbar-height) items-center gap-2 bg-background/80 px-4 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:hidden"
       data-slot="docs-topbar"
     >
       <Sheet onOpenChange={setOpen} open={open}>

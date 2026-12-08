@@ -19,17 +19,17 @@ const COLUMNS = [
   {
     links: [
       { href: "/explore", label: "Components" },
-      { href: "/explore?section=text-animations", label: "Motion" },
+      { href: "/motion", label: "Motion" },
       { href: "/themes", label: "Themes" },
-      { href: "/playground", label: "Playground" },
     ],
     title: "product",
   },
   {
     links: [
       { href: "https://github.com/cnippet-dev/ui-cnippet", label: "GitHub" },
-      { href: "https://x.com/cnippetdev", label: "X / Twitter" },
+      { href: "https://x.com/cnippet", label: "X / Twitter" },
       { href: "https://blocks.cnippet.dev", label: "Blocks" },
+      { href: "https://dashboard.cnippet.dev", label: "Dashboard" },
     ],
     title: "community",
   },
@@ -41,15 +41,22 @@ const COLUMNS = [
  */
 export function SiteFooter({
   className,
+  flat = false,
   ruled = false,
 }: {
   className?: string;
+  /** No top border and no divider above the copyright row. */
+  flat?: boolean;
   /** Draw nodes where the top border crosses the canvas edge lines. */
   ruled?: boolean;
 }) {
   return (
     <footer
-      className={cn("relative mt-auto border-t md:rounded-b-canvas", className)}
+      className={cn(
+        "relative mt-auto md:rounded-b-canvas",
+        !flat && "border-t",
+        className,
+      )}
     >
       {ruled ? <Nodes /> : null}
       <div className="mx-auto grid max-w-(--container) gap-12 px-4 pt-14 pb-10 sm:px-6 lg:grid-cols-[1.4fr_repeat(3,1fr)] lg:px-8">
@@ -95,20 +102,29 @@ export function SiteFooter({
         ))}
       </div>
 
-      <div className="mx-auto flex max-w-(--container) flex-wrap items-center gap-x-6 gap-y-2 border-t px-4 py-4 sm:px-6 lg:px-8">
+      <div
+        className={cn(
+          "mx-auto flex max-w-(--container) flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4 sm:px-6 lg:px-8",
+          !flat && "border-t",
+        )}
+      >
         <p className="font-mono text-[11px] text-faint">
           © {new Date().getFullYear()} cnippet — MIT licensed
         </p>
         <div className="ms-auto flex items-center gap-4">
           <PrefetchLink
             className="font-mono text-[11px] text-faint transition-colors hover:text-foreground"
-            href="/legal/privacy"
+            href="https://www.cnippet.dev/legal/privacy"
+            rel="noreferrer"
+            target="_blank"
           >
             privacy
           </PrefetchLink>
           <PrefetchLink
             className="font-mono text-[11px] text-faint transition-colors hover:text-foreground"
-            href="/legal/terms"
+            href="https://www.cnippet.dev/legal/terms"
+            rel="noreferrer"
+            target="_blank"
           >
             terms
           </PrefetchLink>

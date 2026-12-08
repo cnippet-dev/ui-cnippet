@@ -6,13 +6,12 @@
   </p>
 
   [![GitHub stars](https://img.shields.io/github/stars/cnippet-dev/ui-cnippet?style=flat-square)](https://github.com/cnippet-dev/ui-cnippet)
-  [![npm version](https://img.shields.io/npm/v/cnippet?style=flat-square)](https://www.npmjs.com/package/cnippet)
   [![CI](https://github.com/cnippet-dev/ui-cnippet/actions/workflows/ci.yml/badge.svg)](https://github.com/cnippet-dev/ui-cnippet/actions/workflows/ci.yml)
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](./CONTRIBUTING.md)
   [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue?style=flat-square)](https://www.typescriptlang.org/)
 
-  **[Live Demo](https://play.cnippet.dev)** · **[Documentation](https://ui.cnippet.dev)** · **[Discord](https://discord.gg/cnippet)** · **[Twitter](https://twitter.com/cnippetui)**
+  **[Live Demo](https://play.cnippet.dev)** · **[Documentation](https://ui.cnippet.dev)** · **[Discord](https://discord.gg/cnippet)** · **[Twitter](https://x.com/cnippet)**
 </div>
 
 ---
@@ -53,7 +52,9 @@ export default function App() {
 }
 ```
 
-## 40+ Components · 8 Categories
+## 164 Components · 69 core · 51 motion · 44 charts
+
+The tables below cover the core set. Motion and chart components are listed at [ui.cnippet.dev/motion](https://ui.cnippet.dev/motion) and [ui.cnippet.dev/charts](https://ui.cnippet.dev/charts).
 
 ### Actions
 | Component | Description |

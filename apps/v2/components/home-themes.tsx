@@ -2,18 +2,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Frame } from "@/components/signal/frame";
+import { Frame, FramePanel } from "@/components/signal/frame";
 import { SignalSection } from "@/components/signal/section";
 import { cn } from "@/lib/utils";
-import { Pattern as SettingsCard } from "@/registry/default/variants/v-accordion-9";
 import CalendarRange from "@/registry/default/variants/v-calendar-3";
-import { Pattern as StatsGrid } from "@/registry/default/variants/v-card-20";
-import { Pattern as IncidentTimeline } from "@/registry/default/variants/v-collapsible-10";
-import MultiCombobox from "@/registry/default/variants/v-combobox-8";
 import { Pattern as FeedbackForm } from "@/registry/default/variants/v-form-10";
 import { Pattern as ForgotPassword } from "@/registry/default/variants/v-form-11";
 import NewsletterInline from "@/registry/default/variants/v-input-group-18";
-import { Pattern as SystemMeters } from "@/registry/default/variants/v-meter-12";
 
 interface ThemeTokens {
   primary: string;
@@ -194,14 +189,10 @@ export function HomeThemes() {
       index="04"
       kicker="theming"
       lead="Every component reads the same handful of CSS variables. Change the colour and radius here — the whole page follows, live."
-      title={
-        <>
-          Make it <em>unmistakably yours.</em>
-        </>
-      }
+      title="Make it unmistakably yours."
     >
-      {/* Toolbar — inline controls instead of a hidden popover. */}
-      <Frame className="mb-6">
+      {/* One frame: the controls on top, what they change underneath. */}
+      <Frame>
         <div className="flex flex-col gap-3 px-3 py-2 md:flex-row md:items-center md:justify-between">
           <div className="flex min-w-0 items-center gap-3">
             <span className="shrink-0 font-mono text-[11px] text-faint">
@@ -254,25 +245,17 @@ export function HomeThemes() {
             </div>
           </div>
         </div>
-      </Frame>
-
-      <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="grid min-w-0 grid-cols-1 gap-6">
-          <SettingsCard />
+        <FramePanel className="grid grid-cols-1 items-start justify-items-center gap-10 p-6 sm:p-10 lg:grid-cols-3 lg:p-14">
           <CalendarRange />
-          <NewsletterInline />
-        </div>
-        <div className="min-w-0 space-y-6">
-          <ForgotPassword />
-          <StatsGrid />
-          <MultiCombobox />
-          <SystemMeters />
-        </div>
-        <div className="min-w-0 space-y-6">
-          <FeedbackForm />
-          <IncidentTimeline />
-        </div>
-      </div>
+          <div className="flex w-full max-w-sm flex-col gap-10">
+            <ForgotPassword />
+            <NewsletterInline />
+          </div>
+          <div className="w-full max-w-sm">
+            <FeedbackForm />
+          </div>
+        </FramePanel>
+      </Frame>
     </SignalSection>
   );
 }
