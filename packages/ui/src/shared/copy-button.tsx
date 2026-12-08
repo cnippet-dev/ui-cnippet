@@ -29,7 +29,7 @@ export function CopyButton({
         render={
           <Button
             className={cn(
-              "absolute top-1.5 right-1.5 z-3 size-9 bg-code opacity-70 hover:opacity-100 focus-visible:opacity-100 sm:size-8",
+              "absolute top-1.5 right-1.5 z-3 size-9 bg-code text-muted-foreground hover:bg-code hover:text-foreground sm:size-8",
               className,
             )}
             data-slot="copy-button"

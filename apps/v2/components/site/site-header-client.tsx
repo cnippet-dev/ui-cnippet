@@ -225,7 +225,7 @@ export function SiteHeaderClient({
       {menuOpen ? (
         <nav
           className={cn(
-            "max-h-[calc(100svh-var(--header-height))] overflow-y-auto border-t px-4 pt-3 pb-6 lg:hidden",
+            "h-[calc(100svh-var(--header-height))] overflow-y-auto px-4 pt-3 pb-6 lg:hidden",
             inCanvas ? "bg-background" : "bg-chrome",
           )}
           id="mobile-nav"
